@@ -138,7 +138,6 @@
         .nav-overlay.open .nav-item:nth-child(2) { transition-delay: 0.14s; }
         .nav-overlay.open .nav-item:nth-child(3) { transition-delay: 0.20s; }
         .nav-overlay.open .nav-item:nth-child(4) { transition-delay: 0.26s; }
-        .nav-overlay.open .nav-item:nth-child(5) { transition-delay: 0.32s; }
 
         /* نظام الصفحات المنفصلة */
         .page-view {
@@ -205,11 +204,6 @@
                 <i class="fa-solid fa-chevron-left text-sm text-slate-500"></i>
             </button>
 
-            <button onclick="navigateTo('services')" class="nav-item w-full py-4 px-6 rounded-2xl bg-dark-800/80 hover:bg-brand-500/20 border border-slate-700/70 hover:border-brand-500 text-xl font-bold text-white flex items-center justify-between transition-all">
-                <span><i class="fa-solid fa-layer-group text-purple-400 ml-3"></i> الباقات والخدمات</span>
-                <i class="fa-solid fa-chevron-left text-sm text-slate-500"></i>
-            </button>
-
             <button onclick="navigateTo('track')" class="nav-item w-full py-4 px-6 rounded-2xl bg-dark-800/80 hover:bg-brand-500/20 border border-slate-700/70 hover:border-brand-500 text-xl font-bold text-white flex items-center justify-between transition-all">
                 <span><i class="fa-solid fa-receipt text-amber-400 ml-3"></i> متابعة الطلبات</span>
                 <i class="fa-solid fa-chevron-left text-sm text-slate-500"></i>
@@ -232,17 +226,22 @@
                 <div class="absolute w-96 h-96 bg-brand-500/20 rounded-full blur-[120px] -z-10"></div>
                 <div class="absolute w-80 h-80 bg-brand-cyan/15 rounded-full blur-[100px] translate-x-32 translate-y-24 -z-10"></div>
 
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dark-800 border border-slate-700/80 text-brand-cyan text-sm font-medium mb-6">
-                    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
-                    جاهزون لاستقبال طلبات المشاريع المدرسية والجامعية
+                <!-- الدائرة الزرقاء التفاعلية (مفتاح الأدمن السري) -->
+                <div onclick="promptAdminAccess()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dark-800 border border-slate-700/80 text-brand-cyan text-sm font-medium mb-6 cursor-pointer hover:border-brand-cyan transition-colors group" title="اضغط لفتح لوحة التحكم">
+                    <span class="relative flex h-2 w-2">
+                        <span id="adminStatusDot" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cyan opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-cyan"></span>
+                    </span>
+                    <span id="adminStatusText">جاهزون لاستقبال طلبات المشاريع المدرسية والجامعية</span>
+                    <i class="fa-solid fa-lock text-slate-500 group-hover:text-brand-cyan transition-colors text-xs ml-1"></i>
                 </div>
 
                 <h2 class="text-4xl sm:text-6xl font-black text-white leading-tight max-w-3xl mb-5">
-                    نُنجز مشاريعك الدراسية بأعلى جودة و<span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-cyan to-brand-500">دفع إلكتروني فوري</span>
+                    نُنجز مشاريعك البرمجية والدراسية بـ<span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-cyan to-brand-500">دفع مباشر ومضمون</span>
                 </h2>
 
                 <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mb-10 leading-relaxed">
-                    عروض باوربوينت احترافية، جداول ومعادلات إكسل، بحوث وورد منسقة، ومشاريع برمجة مدرسية (Python, HTML, Scratch) بتسليم سريع.
+                    أكواد Python، ملفات Excel، أو مشاريع مخصصة حسب طلبك. التكلفة واضحة ونبدأ مباشرة فور تأكيد الدفع.
                 </p>
 
                 <!-- الخيارين الرئيسيين في المنتصف بنفس هوية الموقع -->
@@ -260,210 +259,103 @@
             </div>
         </section>
 
-        <!-- 2. صفحة اطلب مشروع + حاسبة الأسعار -->
+        <!-- 2. صفحة اطلب مشروع -->
         <section id="page-order" class="page-view py-10 px-5">
             <div class="max-w-4xl mx-auto">
                 <div class="mb-8 text-center">
                     <h2 class="text-3xl font-black text-white mb-2">اطلب مشروعك الآن</h2>
-                    <p class="text-slate-400">حدد نوع المشروع والمواصفات وسيتم حساب السعر تلقائياً</p>
+                    <p class="text-slate-400">اختر نوع الخدمة وأكمل بياناتك لإتمام الطلب</p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- نموذج الطلب -->
-                    <div class="lg:col-span-2 bg-dark-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 glow-card">
-                        <form id="projectForm" onsubmit="handleOpenPayment(event)" class="space-y-5">
-                            <!-- نوع المشروع -->
-                            <div>
-                                <label class="block text-sm font-bold text-slate-300 mb-2">نوع المشروع المطلوب</label>
-                                <select id="projectType" onchange="calculatePrice()" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand-500">
-                                    <option value="35" data-name="عرض باوربوينت (PowerPoint)">عرض باوربوينت احترافي (PowerPoint) - 35 ر.س</option>
-                                    <option value="40" data-name="ملف وجداول إكسل (Excel)">ملف وجداول ومعادلات إكسل (Excel) - 40 ر.س</option>
-                                    <option value="30" data-name="بحث أو تقرير وورد (Word)">بحث أو تقرير منسق (Word) - 30 ر.س</option>
-                                    <option value="50" data-name="مشروع برمجة مدرسي (Python / HTML / Scratch)">مشروع برمجة مدرسي (Python / HTML / Scratch) - 50 ر.س</option>
-                                    <option value="25" data-name="خريطة معرفية / إنفوجرافيك">خريطة معرفية أو ملخص بصري - 25 ر.س</option>
-                                </select>
-                            </div>
-
-                            <!-- حجم المشروع -->
-                            <div>
-                                <label class="block text-sm font-bold text-slate-300 mb-2">حجم العمل / عدد الشرائح أو الصفحات</label>
-                                <select id="projectSize" onchange="calculatePrice()" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand-500">
-                                    <option value="0" data-label="صغير (حتى 10 شرائح / صفحات)">صغير (حتى 10 شرائح / صفحات) - أساسي</option>
-                                    <option value="20" data-label="متوسط (11 - 20 شريحة / صفحة)">متوسط (11 - 20 شريحة / صفحة) (+20 ر.س)</option>
-                                    <option value="40" data-label="كبير (أكثر من 20 شريحة / صفحة)">كبير ومتكامل (أكثر من 20) (+40 ر.س)</option>
-                                </select>
-                            </div>
-
-                            <!-- إضافات -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-dark-800/70 border border-slate-700/80 cursor-pointer hover:border-brand-500/60">
-                                    <input type="checkbox" id="urgentDelivery" onchange="calculatePrice()" class="w-5 h-5 accent-brand-500 rounded">
-                                    <div>
-                                        <span class="block text-sm font-bold text-white">تسليم مستعجل (خلال 12 ساعة)</span>
-                                        <span class="text-xs text-brand-cyan">+15 ريال</span>
-                                    </div>
-                                </label>
-
-                                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-dark-800/70 border border-slate-700/80 cursor-pointer hover:border-brand-500/60">
-                                    <input type="checkbox" id="explainFile" onchange="calculatePrice()" class="w-5 h-5 accent-brand-500 rounded">
-                                    <div>
-                                        <span class="block text-sm font-bold text-white">ملف شرح مبسط للإلقاء</span>
-                                        <span class="text-xs text-brand-cyan">+10 ريال</span>
-                                    </div>
-                                </label>
-                            </div>
-
-                            <!-- بيانات الطالب -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-sm font-bold text-slate-300 mb-2">الاسم الكريم</label>
-                                    <input type="text" id="clientName" required placeholder="مثال: عبدالله محمد" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-bold text-slate-300 mb-2">رقم الواتساب للتسليم</label>
-                                    <input type="tel" id="clientPhone" required placeholder="05XXXXXXXX" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white text-left" dir="ltr">
-                                </div>
-                            </div>
-
-                            <!-- تفاصيل المشروع -->
-                            <div>
-                                <label class="block text-sm font-bold text-slate-300 mb-2">عنوان المشروع وتفاصيله</label>
-                                <textarea id="projectDetails" rows="3" required placeholder="اكتب عنوان الدرس أو المادة وأي ملاحظات طلبها المعلم..." class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-cyan text-white font-extrabold text-lg shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-credit-card"></i>
-                                <span>الانتقال للدفع وتأكيد الطلب</span>
-                            </button>
-                        </form>
-                    </div>
-
-                    <!-- ملخص الفاتورة الجانبي -->
-                    <div class="bg-dark-900/90 border border-slate-800 rounded-3xl p-6 h-fit sticky top-28">
-                        <h3 class="text-lg font-extrabold text-white border-b border-slate-800 pb-4 mb-4">ملخص الطلب</h3>
-                        <div class="space-y-3 text-sm">
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">الخدمة:</span>
-                                <span id="summaryType" class="text-white font-bold text-left">عرض باوربوينت</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">الحجم:</span>
-                                <span id="summarySize" class="text-slate-200">صغير</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400">الإضافات:</span>
-                                <span id="summaryExtras" class="text-brand-cyan">لا يوجد</span>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-800 mt-5 pt-5">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-slate-300 font-bold">الإجمالي النهائي</span>
-                                <span class="text-3xl font-black text-brand-cyan"><span id="totalPrice">35</span> <span class="text-sm font-normal text-slate-400">ر.س</span></span>
-                            </div>
-                            <p class="text-xs text-slate-500 mt-3 flex items-center gap-1.5">
-                                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                                يشمل تعديل مجاني واحد بعد التسليم
-                            </p>
-                        </div>
+                <!-- التحذير الخاص بالدفع اليدوي -->
+                <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 mb-6 flex items-start gap-3 text-amber-300 text-sm">
+                    <i class="fa-solid fa-circle-info mt-1"></i>
+                    <div>
+                        <strong class="block mb-0.5">تنبيه هام للطلبات:</strong>
+                        عند اختيار <b>بايثون</b> أو <b>إكسل</b> سيتم الخصم مباشرة، أما عند اختيار <b>أخرى</b> سنحدد السعر عبر الواتساب. يرجى إرفاق تفاصيل دقيقة.
                     </div>
                 </div>
+
+                <form id="projectForm" onsubmit="handleOrderSubmission(event)" class="space-y-6 bg-dark-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 glow-card">
+                    
+                    <!-- اختيار الخدمة مع الصور -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-3">اختر نوع الخدمة المطلوبة</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- خيار بايثون -->
+                            <label onclick="updateFields('python')" class="cursor-pointer">
+                                <input type="radio" name="serviceType" value="python" class="sr-only peer" checked>
+                                <div class="p-5 rounded-2xl border-2 border-slate-800 peer-checked:border-brand-500 bg-dark-800/50 peer-checked:bg-brand-500/10 flex flex-col items-center text-center transition-all">
+                                    <div class="w-14 h-14 rounded-full bg-brand-cyan/15 flex items-center justify-center text-2xl mb-3">
+                                        <i class="fa-brands fa-python text-brand-cyan"></i>
+                                    </div>
+                                    <span class="font-bold text-white text-base">بايثون (Python)</span>
+                                    <span class="text-xs text-slate-400 mt-1">سعر ثابت</span>
+                                    <span class="text-lg font-black text-emerald-400 mt-2">10 ر.س</span>
+                                </div>
+                            </label>
+
+                            <!-- خيار إكسل -->
+                            <label onclick="updateFields('excel')" class="cursor-pointer">
+                                <input type="radio" name="serviceType" value="excel" class="sr-only peer">
+                                <div class="p-5 rounded-2xl border-2 border-slate-800 peer-checked:border-brand-500 bg-dark-800/50 peer-checked:bg-brand-500/10 flex flex-col items-center text-center transition-all">
+                                    <div class="w-14 h-14 rounded-full bg-emerald-500/15 flex items-center justify-center text-2xl mb-3">
+                                        <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                                    </div>
+                                    <span class="font-bold text-white text-base">إكسل (Excel)</span>
+                                    <span class="text-xs text-slate-400 mt-1">سعر ثابت</span>
+                                    <span class="text-lg font-black text-emerald-400 mt-2">10 ر.س</span>
+                                </div>
+                            </label>
+
+                            <!-- خيار أخرى -->
+                            <label onclick="updateFields('other')" class="cursor-pointer">
+                                <input type="radio" name="serviceType" value="other" class="sr-only peer">
+                                <div class="p-5 rounded-2xl border-2 border-slate-800 peer-checked:border-brand-500 bg-dark-800/50 peer-checked:bg-brand-500/10 flex flex-col items-center text-center transition-all">
+                                    <div class="w-14 h-14 rounded-full bg-purple-500/15 flex items-center justify-center text-2xl mb-3">
+                                        <i class="fa-solid fa-layer-group text-purple-400"></i>
+                                    </div>
+                                    <span class="font-bold text-white text-base">أخرى</span>
+                                    <span class="text-xs text-slate-400 mt-1">حسب الاتفاق</span>
+                                    <span class="text-sm font-bold text-purple-400 mt-2">عبر واتساب</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- بيانات العميل -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-2">الاسم الكريم</label>
+                            <input type="text" id="clientName" required placeholder="مثال: عبدالله محمد" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-2">رقم الواتساب للتواصل</label>
+                            <input type="tel" id="clientPhone" required placeholder="05XXXXXXXX" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white text-left" dir="ltr">
+                        </div>
+                    </div>
+
+                    <!-- تفاصيل المشروع -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">تفاصيل ومواصفات المشروع</label>
+                        <textarea id="projectDetails" rows="4" required placeholder="اكتب المطلوب بدقة (أكواد بايثون، معادلات إكسل، أو تفاصيل المشروع الآخر)..." class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500"></textarea>
+                    </div>
+
+                    <!-- زر التأكيد -->
+                    <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-cyan text-white font-extrabold text-lg shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span id="submitBtnText">تأكيد الطلب ودفع 10 ر.س</span>
+                    </button>
+                </form>
             </div>
         </section>
 
-        <!-- 3. صفحة الباقات والخدمات -->
-        <section id="page-services" class="page-view py-10 px-5">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl font-black text-white mb-2">الخدمات والأسعار</h2>
-                    <p class="text-slate-400">اختر الخدمة المناسبة لمشروعك وابدأ الطلب مباشرة</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- بطاقة باوربوينت -->
-                    <div class="bg-dark-900 border border-slate-800 hover:border-brand-500/60 rounded-3xl p-6 flex flex-col justify-between transition-all">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-2xl mb-4">
-                                <i class="fa-solid fa-file-powerpoint"></i>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-white mb-2">عروض باوربوينت (PPT)</h3>
-                            <p class="text-slate-400 text-sm mb-4 leading-relaxed">تصميم شرائح عصرية مع حركات انتقال انسيابية، أيقونات، وتنسيق ألوان مريح للعين.</p>
-                        </div>
-                        <div>
-                            <div class="text-2xl font-black text-white mb-4">تبدأ من 35 <span class="text-xs text-slate-400 font-normal">ر.س</span></div>
-                            <button onclick="selectServiceAndOrder('35')" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-brand-500 text-white font-bold transition-colors">اطلب الآن</button>
-                        </div>
-                    </div>
-
-                    <!-- بطاقة إكسل -->
-                    <div class="bg-dark-900 border border-slate-800 hover:border-emerald-500/60 rounded-3xl p-6 flex flex-col justify-between transition-all">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl mb-4">
-                                <i class="fa-solid fa-file-excel"></i>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-white mb-2">جداول إكسل (Excel)</h3>
-                            <p class="text-slate-400 text-sm mb-4 leading-relaxed">إنشاء الجداول الحسابية، تطبيق الدوال والمعادلات، والرسوم البيانية لمشاريع الحاسب.</p>
-                        </div>
-                        <div>
-                            <div class="text-2xl font-black text-white mb-4">تبدأ من 40 <span class="text-xs text-slate-400 font-normal">ر.س</span></div>
-                            <button onclick="selectServiceAndOrder('40')" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-emerald-600 text-white font-bold transition-colors">اطلب الآن</button>
-                        </div>
-                    </div>
-
-                    <!-- بطاقة البرمجة المدرسية -->
-                    <div class="bg-dark-900 border border-slate-800 hover:border-brand-cyan/60 rounded-3xl p-6 flex flex-col justify-between transition-all">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center text-2xl mb-4">
-                                <i class="fa-solid fa-code"></i>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-white mb-2">مشاريع البرمجة المدرسية</h3>
-                            <p class="text-slate-400 text-sm mb-4 leading-relaxed">أكواد Python، تصميم صفحات HTML/CSS، ومشاريع Scratch لمادة المهارات الرقمية.</p>
-                        </div>
-                        <div>
-                            <div class="text-2xl font-black text-white mb-4">تبدأ من 50 <span class="text-xs text-slate-400 font-normal">ر.س</span></div>
-                            <button onclick="selectServiceAndOrder('50')" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-brand-cyan hover:text-dark-950 text-white font-bold transition-colors">اطلب الآن</button>
-                        </div>
-                    </div>
-
-                    <!-- بطاقة بحوث وورد -->
-                    <div class="bg-dark-900 border border-slate-800 hover:border-blue-500/60 rounded-3xl p-6 flex flex-col justify-between transition-all">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-2xl mb-4">
-                                <i class="fa-solid fa-file-word"></i>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-white mb-2">بحوث وتقارير وورد</h3>
-                            <p class="text-slate-400 text-sm mb-4 leading-relaxed">كتابة وتنسيق البحوث المدرسية مع صفحة غلاف، فهرس، وتدقيق إملائي كامل.</p>
-                        </div>
-                        <div>
-                            <div class="text-2xl font-black text-white mb-4">تبدأ من 30 <span class="text-xs text-slate-400 font-normal">ر.س</span></div>
-                            <button onclick="selectServiceAndOrder('30')" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-blue-600 text-white font-bold transition-colors">اطلب الآن</button>
-                        </div>
-                    </div>
-
-                    <!-- بطاقة الخرائط المعرفية -->
-                    <div class="bg-dark-900 border border-slate-800 hover:border-purple-500/60 rounded-3xl p-6 flex flex-col justify-between transition-all">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-2xl mb-4">
-                                <i class="fa-solid fa-diagram-project"></i>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-white mb-2">خرائط معرفية وملخصات</h3>
-                            <p class="text-slate-400 text-sm mb-4 leading-relaxed">تلخيص الدروس في خرائط ذهنية ومفاهيمية منظمة وجاهزة للطباعة أو العرض.</p>
-                        </div>
-                        <div>
-                            <div class="text-2xl font-black text-white mb-4">تبدأ من 25 <span class="text-xs text-slate-400 font-normal">ر.س</span></div>
-                            <button onclick="selectServiceAndOrder('25')" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-purple-600 text-white font-bold transition-colors">اطلب الآن</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. صفحة متابعة الطلبات -->
+        <!-- 3. صفحة متابعة الطلبات (لوحة التحكم الخاصة بك للعميل) -->
         <section id="page-track" class="page-view py-10 px-5">
-            <div class="max-w-3xl mx-auto">
+            <div class="max-w-4xl mx-auto">
                 <div class="text-center mb-8">
                     <h2 class="text-3xl font-black text-white mb-2">سجل ومتابعة الطلبات</h2>
-                    <p class="text-slate-400">استعرض إيصالاتك المدفوعة أو أرسل تفاصيل طلبك مباشرة</p>
+                    <p class="text-slate-400">حالة الطلبات وتأكيد الدفع</p>
                 </div>
 
                 <div id="ordersListContainer" class="space-y-4">
@@ -472,7 +364,7 @@
             </div>
         </section>
 
-        <!-- 5. صفحة تواصل معنا -->
+        <!-- 4. صفحة تواصل معنا -->
         <section id="page-contact" class="page-view py-10 px-5">
             <div class="max-w-xl mx-auto bg-dark-900 border border-slate-800 rounded-3xl p-8 text-center glow-card mt-6">
                 <div class="w-20 h-20 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-4xl mx-auto mb-5">
@@ -480,101 +372,75 @@
                 </div>
                 <h2 class="text-3xl font-black text-white mb-3">تواصل معنا مباشرة</h2>
                 <p class="text-slate-400 mb-8 leading-relaxed">
-                    هل لديك استفسار حول مشروع معين أو ترغب بإرسال ملفات شرح المعلم قبل الطلب؟ راسلنا عبر الواتساب وسنرد عليك في أسرع وقت.
+                    لاستفسار عن أسعار المشاريع المخصصة (أخرى) أو إرسال ملفات الشرح، راسلنا مباشرة عبر الواتساب.
                 </p>
 
-                <button onclick="openDirectWhatsApp('السلام عليكم، حاب أستفسر بخصوص مشروع مدرسي.')" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-3 mb-4">
+                <button onclick="openDirectWhatsApp('السلام عليكم، حاب أستفسر بخصوص مشروع.')" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-3 mb-4">
                     <i class="fa-brands fa-whatsapp text-2xl"></i>
-                    <span>بدء محادثة واتساب الآن</span>
+                    <span>تواصل عبر واتساب</span>
                 </button>
-
-                <div class="text-xs text-slate-500 pt-4 border-t border-slate-800">
-                    ساعات العمل: يومياً من 4:00 عصراً حتى 11:00 مساءً
-                </div>
             </div>
         </section>
 
     </main>
 
-    <!-- ================= نافذة بوابة الدفع المنبثقة ================= -->
-    <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
-        <div class="bg-dark-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 relative animate-[pageFadeIn_0.3s_ease]">
-            <button onclick="closePaymentModal()" class="absolute top-5 left-5 text-slate-400 hover:text-white text-xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <h3 class="text-xl font-black text-white mb-1">إتمام الدفع الإلكتروني</h3>
-            <p class="text-sm text-slate-400 mb-5">اختر وسيلة الدفع المناسبة لإصدار إيصال الطلب</p>
-
-            <!-- خيارات الدفع -->
-            <div class="grid grid-cols-3 gap-2.5 mb-5">
-                <button type="button" onclick="selectPayMethod('mada', this)" class="pay-method-btn active-method p-3 rounded-xl border-2 border-brand-cyan bg-dark-800 text-center">
-                    <div class="font-black text-brand-cyan text-sm">مدى mada</div>
-                </button>
-                <button type="button" onclick="selectPayMethod('apple', this)" class="pay-method-btn p-3 rounded-xl border border-slate-700 bg-dark-800 text-center">
-                    <div class="font-bold text-white text-sm"><i class="fa-brands fa-apple"></i> Pay</div>
-                </button>
-                <button type="button" onclick="selectPayMethod('stc', this)" class="pay-method-btn p-3 rounded-xl border border-slate-700 bg-dark-800 text-center">
-                    <div class="font-bold text-purple-400 text-sm">STC Pay</div>
-                </button>
+    <!-- ================= نافذة تعليمات التحويل البنكي (بعد الطلب) ================= -->
+    <div id="paymentInstructionsModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[120] hidden items-center justify-center p-4">
+        <div class="bg-dark-900 border border-amber-500/50 rounded-3xl max-w-md w-full p-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-money-check-dollar"></i>
             </div>
+            <h3 class="text-xl font-black text-white mb-1">خطوة أخيرة: تأكيد الدفع</h3>
+            <p class="text-sm text-slate-400 mb-6">تم تسجيل طلبك برقم <span id="modalOrderId" class="text-brand-cyan font-bold"></span></p>
 
-            <!-- حقول الدفع المتغيرة -->
-            <div id="cardFields" class="space-y-3 mb-5">
-                <input type="text" placeholder="الاسم على البطاقة" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white">
-                <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" dir="ltr" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white text-left">
-                <div class="grid grid-cols-2 gap-3">
-                    <input type="text" placeholder="MM/YY" maxlength="5" dir="ltr" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white text-center">
-                    <input type="password" placeholder="CVV" maxlength="3" dir="ltr" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white text-center">
+            <div id="paymentBox" class="bg-dark-800 rounded-2xl p-4 text-right text-sm space-y-3 mb-6 border border-slate-700">
+                <!-- يتم تعبئة بيانات حسابك البنكي هنا -->
+                <div>
+                    <span class="text-slate-400 block text-xs mb-1">الجهة / البنك:</span>
+                    <span class="text-white font-bold">مصرف الراجحي / STC Pay</span>
+                </div>
+                <div>
+                    <span class="text-slate-400 block text-xs mb-1">رقم الآيبان (IBAN):</span>
+                    <span id="displayIban" class="text-brand-cyan font-mono font-bold select-all">SA00 0000 0000 0000 0000</span>
+                </div>
+                <div>
+                    <span class="text-slate-400 block text-xs mb-1">المبلغ المطلوب:</span>
+                    <span id="displayAmount" class="text-emerald-400 font-bold text-lg">10 ر.س</span>
                 </div>
             </div>
 
-            <div id="stcFields" class="hidden bg-dark-800 border border-purple-500/30 rounded-xl p-4 text-center mb-5">
-                <p class="text-xs text-slate-300 mb-2">أدخل رقم الجوال المرتبط بمحفظة STC Pay</p>
-                <input type="tel" placeholder="05XXXXXXXX" dir="ltr" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white text-center">
-            </div>
+            <p class="text-xs text-slate-400 mb-6">
+                قم بتحويل المبلغ وأرسل إيصال التحويل عبر الواتساب ليتم تأكيد طلبك فوراً.
+            </p>
 
-            <button onclick="confirmPayment()" id="paySubmitBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base transition-all flex items-center justify-center gap-2">
-                <i class="fa-solid fa-lock"></i>
-                <span>دفع الآن (<span id="modalAmount">35</span> ر.س)</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- ================= نافذة الإيصال بعد الدفع ================= -->
-    <div id="receiptModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-[120] hidden items-center justify-center p-4">
-        <div class="bg-dark-900 border border-emerald-500/50 rounded-3xl max-w-md w-full p-6 text-center">
-            <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
-                <i class="fa-solid fa-check"></i>
-            </div>
-            <h3 class="text-2xl font-black text-white mb-1">تم استلام طلبك بنجاح!</h3>
-            <p class="text-sm text-slate-400 mb-5">رقم الطلب المرجعي: <span id="receiptOrderId" class="text-brand-cyan font-bold"></span></p>
-
-            <div class="bg-dark-800 rounded-2xl p-4 text-right text-sm space-y-2 mb-6 border border-slate-700/70">
-                <div class="flex justify-between"><span class="text-slate-400">العميل:</span><span id="recName" class="text-white font-bold"></span></div>
-                <div class="flex justify-between"><span class="text-slate-400">المشروع:</span><span id="recType" class="text-white font-bold"></span></div>
-                <div class="flex justify-between"><span class="text-slate-400">المبلغ المدفوع:</span><span id="recTotal" class="text-emerald-400 font-bold"></span></div>
-            </div>
-
-            <button id="sendWhatsAppReceiptBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold mb-3 flex items-center justify-center gap-2">
+            <button id="confirmWhatsAppBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold mb-3 flex items-center justify-center gap-2">
                 <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span>إرسال تفاصيل الطلب لواتساب المنفذ</span>
+                <span>إرسال إيصال التحويل للواتساب</span>
             </button>
 
-            <button onclick="closeReceiptModal()" class="w-full py-2.5 rounded-xl bg-dark-800 text-slate-300 hover:text-white text-sm font-bold">
-                الذهاب إلى سجل الطلبات
+            <button onclick="closeInstructionsModal()" class="w-full py-2.5 rounded-xl bg-dark-800 text-slate-400 hover:text-white text-sm font-bold">
+                متابعة حالة الطلب
             </button>
         </div>
     </div>
 
     <!-- ================= أكواد الجافاسكربت ================= -->
     <script>
-        // ⚠️ ضع رقم الواتساب الخاص بك هنا بصيغة دولية بدون علامة + (مثال: 966501234567)
-        const WHATSAPP_NUMBER = "966500000000";
+        // ⚠️ ضع رقم الواتساب ورقم الآيبان الخاصين بك هنا!
+        const WHATSAPP_NUMBER = "966500000000"; 
+        const MY_IBAN = "SA00 0000 0000 0000 0000"; // ⬅️ ضع رقم الآيبان الحقيقي هنا
+        const ADMIN_SECRET_CODE = "1234"; // ⬅️ كود فتح وضع الأدمن السري (يمكنك تغييره)
 
         let isMenuOpen = false;
-        let currentPaymentMethod = 'mada';
+        let isAdmin = false; // يتحكم في ظهور أزرار الأدمن
         let savedOrders = JSON.parse(localStorage.getItem('student_projects_orders') || '[]');
+
+        // تشغيل التحقق من الأدمن عند تحميل الصفحة (إذا مسجل مسبقاً)
+        window.onload = () => {
+            if (sessionStorage.getItem('is_admin_mode') === 'true') {
+                activateAdminMode(false);
+            }
+        };
 
         // التحكم في زر الثلاثة خطوط والقائمة
         function toggleMenu() {
@@ -593,17 +459,14 @@
 
         // التنقل بين الصفحات المنفصلة
         function navigateTo(pageId) {
-            // إغلاق القائمة إذا كانت مفتوحة
             if (isMenuOpen) {
                 toggleMenu();
             }
 
-            // إخفاء جميع الصفحات
             document.querySelectorAll('.page-view').forEach(page => {
                 page.classList.remove('active-page');
             });
 
-            // إظهار الصفحة المطلوبة فقط
             const targetPage = document.getElementById('page-' + pageId);
             if (targetPage) {
                 targetPage.classList.add('active-page');
@@ -615,143 +478,144 @@
             }
         }
 
+        // تفعيل وضع الأدمن السري
+        function promptAdminAccess() {
+            if (isAdmin) {
+                alert('أنت بالفعل في وضع الأدمن (Admin Mode).');
+                return;
+            }
+
+            const inputCode = prompt("أدخل كود الدخول الخاص بلوحة التحكم:");
+            if (inputCode === ADMIN_SECRET_CODE) {
+                activateAdminMode(true);
+            } else if (inputCode !== null) {
+                alert("الكود غير صحيح!");
+            }
+        }
+
+        function activateAdminMode(notify) {
+            isAdmin = true;
+            sessionStorage.setItem('is_admin_mode', 'true');
+
+            // تغيير مظهر الدائرة الزرقاء
+            const dot = document.getElementById('adminStatusDot');
+            const text = document.getElementById('adminStatusText');
+            dot.classList.remove('bg-brand-cyan');
+            dot.classList.add('bg-emerald-400');
+            text.innerText = "وضع الأدمن (Admin Mode) مفعل";
+            text.classList.add('text-emerald-400');
+
+            if (notify) {
+                alert("تم تفعيل وضع الأدمن بنجاح! الآن يمكنك تأكيد وإدارة الطلبات.");
+            }
+            renderOrdersList();
+        }
+
+        // تحديث النصوص بناءً على الخدمة المختارة
+        function updateFields(type) {
+            const btnText = document.getElementById('submitBtnText');
+            if (type === 'other') {
+                btnText.innerText = 'إرسال تفاصيل المشروع';
+                document.getElementById('paymentBox').classList.add('hidden');
+            } else {
+                btnText.innerText = 'تأكيد الطلب ودفع 10 ر.س';
+                document.getElementById('paymentBox').classList.remove('hidden');
+            }
+        }
+
         // فتح الواتساب مباشرة
         function openDirectWhatsApp(message) {
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
 
-        // اختيار خدمة من صفحة الباقات والانتقال لصفحة الطلب
-        function selectServiceAndOrder(priceValue) {
-            const selectEl = document.getElementById('projectType');
-            selectEl.value = priceValue;
-            calculatePrice();
-            navigateTo('order');
-        }
-
-        // حاسبة السعر الفورية
-        function calculatePrice() {
-            const typeSelect = document.getElementById('projectType');
-            const sizeSelect = document.getElementById('projectSize');
-            const urgent = document.getElementById('urgentDelivery').checked;
-            const explain = document.getElementById('explainFile').checked;
-
-            const basePrice = parseInt(typeSelect.value);
-            const sizePrice = parseInt(sizeSelect.value);
-            const extrasPrice = (urgent ? 15 : 0) + (explain ? 10 : 0);
-            const total = basePrice + sizePrice + extrasPrice;
-
-            document.getElementById('totalPrice').innerText = total;
-            document.getElementById('modalAmount').innerText = total;
-            document.getElementById('summaryType').innerText = typeSelect.options[typeSelect.selectedIndex].dataset.name;
-            document.getElementById('summarySize').innerText = sizeSelect.options[sizeSelect.selectedIndex].dataset.label.split(' ')[0];
-
-            let extrasList = [];
-            if (urgent) extrasList.push('تسليم مستعجل');
-            if (explain) extrasList.push('ملف شرح');
-            document.getElementById('summaryExtras').innerText = extrasList.length ? extrasList.join(' + ') : 'لا يوجد';
-
-            return total;
-        }
-
-        // فتح بوابة الدفع
-        function handleOpenPayment(e) {
+        // معالجة تقديم الطلب
+        function handleOrderSubmission(e) {
             e.preventDefault();
-            calculatePrice();
-            const modal = document.getElementById('paymentModal');
+
+            const orderId = 'PRJ-' + Math.floor(10000 + Math.random() * 90000);
+            const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
+            const clientName = document.getElementById('clientName').value;
+            const clientPhone = document.getElementById('clientPhone').value;
+            const details = document.getElementById('projectDetails').value;
+
+            let price = 0;
+            let typeLabel = '';
+
+            if (serviceType === 'python') {
+                price = 10;
+                typeLabel = 'بايثون (Python)';
+            } else if (serviceType === 'excel') {
+                price = 10;
+                typeLabel = 'إكسل (Excel)';
+            } else {
+                price = 0;
+                typeLabel = 'أخرى (يحدد السعر)';
+            }
+
+            const newOrder = {
+                id: orderId,
+                name: clientName,
+                phone: clientPhone,
+                type: typeLabel,
+                price: price,
+                details: details,
+                date: new Date().toLocaleDateString('ar-SA'),
+                status: price > 0 ? 'بانتظار تأكيد الدفع' : 'جاري مراجعة الطلب'
+            };
+
+            savedOrders.unshift(newOrder);
+            localStorage.setItem('student_projects_orders', JSON.stringify(savedOrders));
+
+            // تجهيز النافذة المنبثقة
+            document.getElementById('modalOrderId').innerText = orderId;
+            document.getElementById('displayIban').innerText = MY_IBAN;
+            document.getElementById('displayAmount').innerText = price > 0 ? price + ' ر.س' : 'يحدد لاحقاً';
+
+            const waMsg = `السلام عليكم، تم تقديم طلب جديد من الموقع ✅\n` +
+                          `رقم الطلب: ${orderId}\n` +
+                          `الاسم: ${clientName}\n` +
+                          `الخدمة: ${typeLabel}\n` +
+                          `التفاصيل: ${details}`;
+
+            document.getElementById('confirmWhatsAppBtn').onclick = () => openDirectWhatsApp(waMsg);
+
+            document.getElementById('projectForm').reset();
+            
+            const modal = document.getElementById('paymentInstructionsModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
-        function closePaymentModal() {
-            const modal = document.getElementById('paymentModal');
+        function closeInstructionsModal() {
+            const modal = document.getElementById('paymentInstructionsModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
-
-        // تبديل وسيلة الدفع
-        function selectPayMethod(method, btnEl) {
-            currentPaymentMethod = method;
-            document.querySelectorAll('.pay-method-btn').forEach(btn => {
-                btn.classList.remove('border-brand-cyan', 'border-2');
-                btn.classList.add('border-slate-700', 'border');
-            });
-            btnEl.classList.remove('border-slate-700', 'border');
-            btnEl.classList.add('border-brand-cyan', 'border-2');
-
-            const cardFields = document.getElementById('cardFields');
-            const stcFields = document.getElementById('stcFields');
-
-            if (method === 'stc') {
-                cardFields.classList.add('hidden');
-                stcFields.classList.remove('hidden');
-            } else {
-                stcFields.classList.add('hidden');
-                cardFields.classList.remove('hidden');
-            }
-        }
-
-        // تأكيد الدفع وإصدار الإيصال
-        function confirmPayment() {
-            const btn = document.getElementById('paySubmitBtn');
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري معالجة الدفع...</span>';
-            btn.disabled = true;
-
-            setTimeout(() => {
-                const orderId = 'PRJ-' + Math.floor(10000 + Math.random() * 90000);
-                const typeSelect = document.getElementById('projectType');
-                const typeName = typeSelect.options[typeSelect.selectedIndex].dataset.name;
-                const clientName = document.getElementById('clientName').value;
-                const clientPhone = document.getElementById('clientPhone').value;
-                const details = document.getElementById('projectDetails').value;
-                const total = calculatePrice();
-
-                const newOrder = {
-                    id: orderId,
-                    name: clientName,
-                    phone: clientPhone,
-                    type: typeName,
-                    details: details,
-                    total: total,
-                    date: new Date().toLocaleDateString('ar-SA'),
-                    status: 'قيد التنفيذ'
-                };
-
-                savedOrders.unshift(newOrder);
-                localStorage.setItem('student_projects_orders', JSON.stringify(savedOrders));
-
-                // تعبئة الإيصال
-                document.getElementById('receiptOrderId').innerText = orderId;
-                document.getElementById('recName').innerText = clientName;
-                document.getElementById('recType').innerText = typeName;
-                document.getElementById('recTotal').innerText = total + ' ريال سعودي';
-
-                const waMsg = `السلام عليكم، تم دفع طلب مشروع جديد عبر الموقع ✅\n` +
-                              `رقم الطلب: ${orderId}\n` +
-                              `الاسم: ${clientName}\n` +
-                              `نوع المشروع: ${typeName}\n` +
-                              `المبلغ المدفوع: ${total} ر.س\n` +
-                              `التفاصيل: ${details}`;
-
-                document.getElementById('sendWhatsAppReceiptBtn').onclick = () => openDirectWhatsApp(waMsg);
-
-                closePaymentModal();
-                btn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>دفع الآن</span>';
-                btn.disabled = false;
-
-                const receiptModal = document.getElementById('receiptModal');
-                receiptModal.classList.remove('hidden');
-                receiptModal.classList.add('flex');
-                document.getElementById('projectForm').reset();
-                calculatePrice();
-            }, 900);
-        }
-
-        function closeReceiptModal() {
-            const receiptModal = document.getElementById('receiptModal');
-            receiptModal.classList.add('hidden');
-            receiptModal.classList.remove('flex');
             navigateTo('track');
+        }
+
+        // تأكيد الدفع (أنت من تضغط عليه)
+        function confirmPayment(orderId) {
+            savedOrders = savedOrders.map(order => {
+                if (order.id === orderId) {
+                    order.status = 'جاري التنفيذ';
+                }
+                return order;
+            });
+            localStorage.setItem('student_projects_orders', JSON.stringify(savedOrders));
+            renderOrdersList();
+        }
+
+        // تسليم الطلب وإغلاقه
+        function completeOrder(orderId) {
+            savedOrders = savedOrders.map(order => {
+                if (order.id === orderId) {
+                    order.status = 'تم التسليم';
+                }
+                return order;
+            });
+            localStorage.setItem('student_projects_orders', JSON.stringify(savedOrders));
+            renderOrdersList();
         }
 
         // عرض سجل الطلبات
@@ -768,24 +632,48 @@
                 return;
             }
 
-            container.innerHTML = savedOrders.map(order => `
-                <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <div class="flex items-center gap-3 mb-1">
-                            <span class="text-brand-cyan font-black">${order.id}</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs bg-amber-500/15 text-amber-400 font-bold">${order.status}</span>
+            container.innerHTML = savedOrders.map(order => {
+                let statusBadge = '';
+                let adminActions = '';
+
+                // الحالة تظهر للجميع
+                if (order.status === 'بانتظار تأكيد الدفع') {
+                    statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30">بانتظار تأكيد الدفع</span>';
+                } else if (order.status === 'جاري التنفيذ') {
+                    statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-brand-500/15 text-brand-cyan font-bold border border-brand-500/30">جاري التنفيذ</span>';
+                } else if (order.status === 'تم التسليم') {
+                    statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/30">تم التسليم ومكتمل</span>';
+                }
+
+                // الأزرار الحساسة (الأدمن فقط)
+                if (isAdmin) {
+                    if (order.status === 'بانتظار تأكيد الدفع') {
+                        adminActions = `<button onclick="confirmPayment('${order.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">تأكيد الدفع</button>`;
+                    } else if (order.status === 'جاري التنفيذ') {
+                        adminActions = `<button onclick="completeOrder('${order.id}')" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-colors">تسليم الطلب</button>`;
+                    }
+                }
+
+                return `
+                    <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-brand-cyan font-black">${order.id}</span>
+                                ${statusBadge}
+                            </div>
+                            <h4 class="text-white font-bold text-lg">${order.type} (${order.price} ر.س)</h4>
+                            <p class="text-xs text-slate-400 mt-1">العميل: ${order.name} | الرقم: ${order.phone} | التاريخ: ${order.date}</p>
+                            <p class="text-sm text-slate-300 mt-2 bg-dark-800/60 p-2.5 rounded-lg border border-slate-800">التفاصيل: ${order.details}</p>
                         </div>
-                        <h4 class="text-white font-bold text-lg">${order.type}</h4>
-                        <p class="text-xs text-slate-400 mt-1">العميل: ${order.name} • التاريخ: ${order.date}</p>
+                        <div class="flex items-center gap-2 self-end md:self-center">
+                            ${adminActions}
+                            <button onclick="openDirectWhatsApp('استفسار عن الطلب رقم: ${order.id}')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-emerald-600 text-white text-xs font-bold transition-colors">
+                                <i class="fa-brands fa-whatsapp ml-1"></i> تواصل
+                            </button>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xl font-black text-emerald-400">${order.total} ر.س</span>
-                        <button onclick="openDirectWhatsApp('استفسار عن الطلب رقم: ${order.id} (${order.type})')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-emerald-600 text-white text-sm font-bold transition-colors">
-                            <i class="fa-brands fa-whatsapp ml-1"></i> متابعة
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
     </script>
 </body>
