@@ -52,7 +52,7 @@
                 linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
         }
 
-        /* أنيميشن زر الثلاثة خطوط المتحول إلى X */
+        /* زر الثلاثة خطوط المتحول إلى X - ثابت دائماً فوق كل شيء */
         .hamburger-btn {
             width: 44px;
             height: 44px;
@@ -63,15 +63,16 @@
             gap: 6px;
             cursor: pointer;
             border-radius: 12px;
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(99, 102, 241, 0.35);
             transition: all 0.3s ease;
-            z-index: 100;
+            position: relative;
+            z-index: 150;
         }
 
         .hamburger-btn:hover {
             border-color: #6366F1;
-            background: rgba(99, 102, 241, 0.15);
+            background: rgba(99, 102, 241, 0.2);
         }
 
         .hamburger-line {
@@ -84,7 +85,6 @@
                         background-color 0.3s ease;
         }
 
-        /* حالة التحول إلى X */
         .hamburger-btn.active .line-1 {
             transform: translateY(8.5px) rotate(45deg);
             background-color: #06B6D4;
@@ -106,7 +106,7 @@
             inset: 0;
             background: rgba(6, 9, 19, 0.96);
             backdrop-filter: blur(16px);
-            z-index: 90;
+            z-index: 95;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -160,7 +160,6 @@
             }
         }
 
-        /* تأثير التوهج */
         .glow-card {
             box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.2);
         }
@@ -169,9 +168,9 @@
 <body class="bg-grid min-h-screen flex flex-col">
 
     <!-- ================= الشريط العلوي الثابت ================= -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-md border-b border-slate-800/70">
+    <header class="fixed top-0 left-0 right-0 z-[110] bg-dark-950/85 backdrop-blur-md border-b border-slate-800/70">
         <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between">
-            <!-- الشعار (يعيد للصفحة الرئيسية) -->
+            <!-- الشعار -->
             <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-cyan flex items-center justify-center text-white font-black text-xl shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-graduation-cap"></i>
@@ -182,7 +181,7 @@
                 </div>
             </button>
 
-            <!-- زر الثلاثة خطوط المتحول إلى X -->
+            <!-- زر الثلاثة خطوط الثابت -->
             <button id="menuToggleBtn" onclick="toggleMenu()" aria-label="القائمة الرئيسية" class="hamburger-btn">
                 <span class="hamburger-line line-1"></span>
                 <span class="hamburger-line line-2"></span>
@@ -216,24 +215,22 @@
         </nav>
     </div>
 
-    <!-- ================= المحتوى الرئيسي (صفحات منفصلة) ================= -->
+    <!-- ================= المحتوى الرئيسي ================= -->
     <main class="flex-1 pt-20 flex flex-col">
 
-        <!-- 1. الصفحة الرئيسية (شاشة الترحيب) -->
+        <!-- 1. الصفحة الرئيسية -->
         <section id="page-home" class="page-view active-page flex-1">
             <div class="min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center px-5 text-center relative overflow-hidden">
-                <!-- إضاءة خلفية ناعمة -->
                 <div class="absolute w-96 h-96 bg-brand-500/20 rounded-full blur-[120px] -z-10"></div>
                 <div class="absolute w-80 h-80 bg-brand-cyan/15 rounded-full blur-[100px] translate-x-32 translate-y-24 -z-10"></div>
 
-                <!-- الدائرة الزرقاء التفاعلية (مفتاح الأدمن السري) -->
-                <div onclick="promptAdminAccess()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dark-800 border border-slate-700/80 text-brand-cyan text-sm font-medium mb-6 cursor-pointer hover:border-brand-cyan transition-colors group" title="اضغط لفتح لوحة التحكم">
-                    <span class="relative flex h-2 w-2">
-                        <span id="adminStatusDot" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cyan opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-cyan"></span>
+                <!-- الدائرة الزرقاء النابضة السرية (بدون أيقونة قفل) -->
+                <div onclick="openAdminModal()" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-dark-800 border border-slate-700/80 text-brand-cyan text-sm font-medium mb-6 cursor-pointer hover:border-brand-cyan/60 transition-colors select-none">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-cyan opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-cyan"></span>
                     </span>
-                    <span id="adminStatusText">جاهزون لاستقبال طلبات المشاريع المدرسية والجامعية</span>
-                    <i class="fa-solid fa-lock text-slate-500 group-hover:text-brand-cyan transition-colors text-xs ml-1"></i>
+                    <span>جاهزون لاستقبال طلبات المشاريع المدرسية والجامعية</span>
                 </div>
 
                 <h2 class="text-4xl sm:text-6xl font-black text-white leading-tight max-w-3xl mb-5">
@@ -244,7 +241,7 @@
                     أكواد Python، ملفات Excel، أو مشاريع مخصصة حسب طلبك. التكلفة واضحة ونبدأ مباشرة فور تأكيد الدفع.
                 </p>
 
-                <!-- الخيارين الرئيسيين في المنتصف بنفس هوية الموقع -->
+                <!-- الخيارين الرئيسيين -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-lg">
                     <button onclick="navigateTo('order')" class="w-full sm:w-1/2 py-4 px-8 rounded-2xl bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-cyan text-white font-extrabold text-lg shadow-xl shadow-brand-500/25 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
                         <i class="fa-solid fa-rocket"></i>
@@ -267,22 +264,22 @@
                     <p class="text-slate-400">اختر نوع الخدمة وأكمل بياناتك لإتمام الطلب</p>
                 </div>
 
-                <!-- التحذير الخاص بالدفع اليدوي -->
+                <!-- تنبيه الطلبات -->
                 <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 mb-6 flex items-start gap-3 text-amber-300 text-sm">
                     <i class="fa-solid fa-circle-info mt-1"></i>
                     <div>
                         <strong class="block mb-0.5">تنبيه هام للطلبات:</strong>
-                        عند اختيار <b>بايثون</b> أو <b>إكسل</b> سيتم الخصم مباشرة، أما عند اختيار <b>أخرى</b> سنحدد السعر عبر الواتساب. يرجى إرفاق تفاصيل دقيقة.
+                        عند اختيار <b>بايثون</b> أو <b>إكسل</b> السعر ثابت (10 ر.س) ويتم الدفع بالتحويل البنكي، أما عند اختيار <b>أخرى</b> سنحدد السعر عبر الواتساب.
                     </div>
                 </div>
 
                 <form id="projectForm" onsubmit="handleOrderSubmission(event)" class="space-y-6 bg-dark-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 glow-card">
                     
-                    <!-- اختيار الخدمة مع الصور -->
+                    <!-- اختيار الخدمة -->
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-3">اختر نوع الخدمة المطلوبة</label>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <!-- خيار بايثون -->
+                            <!-- بايثون -->
                             <label onclick="updateFields('python')" class="cursor-pointer">
                                 <input type="radio" name="serviceType" value="python" class="sr-only peer" checked>
                                 <div class="p-5 rounded-2xl border-2 border-slate-800 peer-checked:border-brand-500 bg-dark-800/50 peer-checked:bg-brand-500/10 flex flex-col items-center text-center transition-all">
@@ -295,7 +292,7 @@
                                 </div>
                             </label>
 
-                            <!-- خيار إكسل -->
+                            <!-- إكسل -->
                             <label onclick="updateFields('excel')" class="cursor-pointer">
                                 <input type="radio" name="serviceType" value="excel" class="sr-only peer">
                                 <div class="p-5 rounded-2xl border-2 border-slate-800 peer-checked:border-brand-500 bg-dark-800/50 peer-checked:bg-brand-500/10 flex flex-col items-center text-center transition-all">
@@ -308,7 +305,7 @@
                                 </div>
                             </label>
 
-                            <!-- خيار أخرى -->
+                            <!-- أخرى -->
                             <label onclick="updateFields('other')" class="cursor-pointer">
                                 <input type="radio" name="serviceType" value="other" class="sr-only peer">
                                 <div class="p-5 rounded-2xl border-2 border-slate-800 peer-checked:border-brand-500 bg-dark-800/50 peer-checked:bg-brand-500/10 flex flex-col items-center text-center transition-all">
@@ -323,16 +320,10 @@
                         </div>
                     </div>
 
-                    <!-- بيانات العميل -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-bold text-slate-300 mb-2">الاسم الكريم</label>
-                            <input type="text" id="clientName" required placeholder="مثال: عبدالله محمد" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-slate-300 mb-2">رقم الواتساب للتواصل</label>
-                            <input type="tel" id="clientPhone" required placeholder="05XXXXXXXX" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white text-left" dir="ltr">
-                        </div>
+                    <!-- اسم العميل فقط (تم إزالة حقل رقم العميل) -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">الاسم الكريم</label>
+                        <input type="text" id="clientName" required placeholder="مثال: عبدالله محمد" class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-500">
                     </div>
 
                     <!-- تفاصيل المشروع -->
@@ -350,15 +341,15 @@
             </div>
         </section>
 
-        <!-- 3. صفحة متابعة الطلبات (لوحة التحكم الخاصة بك للعميل) -->
+        <!-- 3. صفحة متابعة الطلبات للعملاء (للعرض فقط بدون أزرار تحكم) -->
         <section id="page-track" class="page-view py-10 px-5">
             <div class="max-w-4xl mx-auto">
                 <div class="text-center mb-8">
-                    <h2 class="text-3xl font-black text-white mb-2">سجل ومتابعة الطلبات</h2>
-                    <p class="text-slate-400">حالة الطلبات وتأكيد الدفع</p>
+                    <h2 class="text-3xl font-black text-white mb-2">متابعة حالة الطلبات</h2>
+                    <p class="text-slate-400">يمكنك متابعة حالة طلبك هنا، ولإرسال الإيصال تواصل معنا عبر الواتساب</p>
                 </div>
 
-                <div id="ordersListContainer" class="space-y-4">
+                <div id="clientOrdersListContainer" class="space-y-4">
                     <!-- يتم تعبئتها تلقائياً عبر JavaScript -->
                 </div>
             </div>
@@ -372,77 +363,165 @@
                 </div>
                 <h2 class="text-3xl font-black text-white mb-3">تواصل معنا مباشرة</h2>
                 <p class="text-slate-400 mb-8 leading-relaxed">
-                    لاستفسار عن أسعار المشاريع المخصصة (أخرى) أو إرسال ملفات الشرح، راسلنا مباشرة عبر الواتساب.
+                    للاستفسار عن أسعار المشاريع المخصصة (أخرى) أو إرسال إيصال التحويل وملفات الشرح، راسلنا مباشرة عبر الواتساب.
                 </p>
 
-                <button onclick="openDirectWhatsApp('السلام عليكم، حاب أستفسر بخصوص مشروع.')" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-3 mb-4">
+                <button onclick="openDirectWhatsApp('السلام عليكم، حاب أستفسر بخصوص مشروع.')" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-3">
                     <i class="fa-brands fa-whatsapp text-2xl"></i>
                     <span>تواصل عبر واتساب</span>
                 </button>
             </div>
         </section>
 
+        <!-- 5. صفحة لوحة تحكم الأدمن السرية المنفصلة (تفتح فقط بعد إدخال الكود L7N) -->
+        <section id="page-admin" class="page-view py-10 px-5">
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-dark-900 border border-brand-500/40 rounded-3xl p-6 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 glow-card">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/20 text-brand-cyan flex items-center justify-center text-2xl font-black">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-2xl font-black text-white">لوحة تحكم الأدمن</h2>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">رتبة أدمن</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mt-0.5">إدارة الطلبات، تأكيد الدفعات البنكية، وتسليم المشاريع</p>
+                        </div>
+                    </div>
+
+                    <button onclick="logoutAdmin()" class="px-5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30 text-sm font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>خروج من لوحة الأدمن</span>
+                    </button>
+                </div>
+
+                <!-- إحصائيات سريعة للأدمن -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5">
+                        <span class="text-slate-400 text-xs font-bold block mb-1">إجمالي الطلبات</span>
+                        <span id="statTotal" class="text-3xl font-black text-white">0</span>
+                    </div>
+                    <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5">
+                        <span class="text-amber-400 text-xs font-bold block mb-1">بانتظار تأكيد الدفع</span>
+                        <span id="statPending" class="text-3xl font-black text-amber-400">0</span>
+                    </div>
+                    <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5">
+                        <span class="text-emerald-400 text-xs font-bold block mb-1">طلبات مكتملة ومسلمة</span>
+                        <span id="statCompleted" class="text-3xl font-black text-emerald-400">0</span>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-4">قائمة الطلبات الواردة</h3>
+                <div id="adminOrdersListContainer" class="space-y-4">
+                    <!-- يتم تعبئة طلبات الأدمن هنا -->
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- ================= نافذة تعليمات التحويل البنكي (بعد الطلب) ================= -->
-    <div id="paymentInstructionsModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[120] hidden items-center justify-center p-4">
-        <div class="bg-dark-900 border border-amber-500/50 rounded-3xl max-w-md w-full p-6 text-center">
-            <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-4">
-                <i class="fa-solid fa-money-check-dollar"></i>
+    <!-- ================= نافذة إدخال الكود السري (عند الضغط على الدائرة الزرقاء) ================= -->
+    <div id="adminAuthModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[130] hidden items-center justify-center p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="w-14 h-14 rounded-2xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-key"></i>
             </div>
-            <h3 class="text-xl font-black text-white mb-1">خطوة أخيرة: تأكيد الدفع</h3>
-            <p class="text-sm text-slate-400 mb-6">تم تسجيل طلبك برقم <span id="modalOrderId" class="text-brand-cyan font-bold"></span></p>
+            <h3 class="text-xl font-black text-white mb-1">التحقق من الصلاحية</h3>
+            <p class="text-xs text-slate-400 mb-5">أدخل رمز الدخول للانتقال إلى لوحة التحكم</p>
 
-            <div id="paymentBox" class="bg-dark-800 rounded-2xl p-4 text-right text-sm space-y-3 mb-6 border border-slate-700">
-                <!-- يتم تعبئة بيانات حسابك البنكي هنا -->
-                <div>
-                    <span class="text-slate-400 block text-xs mb-1">الجهة / البنك:</span>
-                    <span class="text-white font-bold">مصرف الراجحي / STC Pay</span>
+            <form onsubmit="verifyAdminCode(event)" class="space-y-4">
+                <input type="password" id="secretCodeInput" required placeholder="أدخل الكود هنا..." class="w-full bg-dark-800 border border-slate-700 rounded-xl px-4 py-3 text-white text-center font-mono tracking-widest focus:outline-none focus:border-brand-cyan">
+                <p id="codeErrorMsg" class="text-rose-400 text-xs font-bold hidden">الكود غير صحيح، حاول مرة أخرى.</p>
+                
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm transition-colors">دخول</button>
+                    <button type="button" onclick="closeAdminModal()" class="flex-1 py-3 rounded-xl bg-dark-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition-colors">إلغاء</button>
                 </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= نافذة تعليمات التحويل البنكي (بعد تقديم الطلب) ================= -->
+    <div id="paymentInstructionsModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[120] hidden items-center justify-center p-4">
+        <div class="bg-dark-900 border border-amber-500/50 rounded-3xl max-w-md w-full p-6 text-center max-h-[90vh] overflow-y-auto">
+            <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <h3 class="text-xl font-black text-white mb-1">تم تسجيل طلبك بنجاح!</h3>
+            <p class="text-sm text-slate-400 mb-5">رقم الطلب: <span id="modalOrderId" class="text-brand-cyan font-bold"></span></p>
+
+            <!-- بيانات الحساب البنكي الحقيقية -->
+            <div id="bankDetailsBox" class="bg-dark-800 rounded-2xl p-4 text-right text-sm space-y-3 mb-5 border border-slate-700">
+                <div class="flex justify-between items-center border-b border-slate-700/70 pb-2">
+                    <span class="text-slate-400 text-xs">المبلغ المطلوب:</span>
+                    <span id="displayAmount" class="text-emerald-400 font-black text-lg">10 ر.س</span>
+                </div>
+
+                <div>
+                    <span class="text-slate-400 block text-xs">اسم المستفيد:</span>
+                    <span class="text-white font-bold">عادل عبدالله عادل الامين</span>
+                </div>
+
+                <div>
+                    <span class="text-slate-400 block text-xs">البنك:</span>
+                    <span class="text-white font-bold">البنك الأهلي السعودي</span>
+                </div>
+
                 <div>
                     <span class="text-slate-400 block text-xs mb-1">رقم الآيبان (IBAN):</span>
-                    <span id="displayIban" class="text-brand-cyan font-mono font-bold select-all">SA00 0000 0000 0000 0000</span>
+                    <div class="flex items-center justify-between bg-dark-950 px-3 py-2 rounded-lg border border-slate-700">
+                        <span id="ibanText" class="text-brand-cyan font-mono font-bold text-xs select-all">SA3910000033700000171503</span>
+                        <button type="button" onclick="copyText('SA3910000033700000171503', this)" class="text-xs bg-slate-800 hover:bg-brand-500 text-white px-2.5 py-1 rounded transition-colors">نسخ</button>
+                    </div>
                 </div>
-                <div>
-                    <span class="text-slate-400 block text-xs mb-1">المبلغ المطلوب:</span>
-                    <span id="displayAmount" class="text-emerald-400 font-bold text-lg">10 ر.س</span>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <div>
+                        <span class="text-slate-400 block text-xs">رقم الحساب:</span>
+                        <span class="text-slate-200 font-mono text-xs select-all">33700000171503</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-xs">رمز سويفت (SWIFT):</span>
+                        <span class="text-slate-200 font-mono text-xs select-all">NCBKSAJE</span>
+                    </div>
                 </div>
             </div>
 
-            <p class="text-xs text-slate-400 mb-6">
-                قم بتحويل المبلغ وأرسل إيصال التحويل عبر الواتساب ليتم تأكيد طلبك فوراً.
+            <p id="paymentNoteText" class="text-xs text-slate-400 mb-5">
+                يرجى تحويل المبلغ إلى الحساب أعلاه، ثم الضغط على الزر بالأسفل لإرسال الإيصال عبر الواتساب وتأكيد طلبك.
             </p>
 
-            <button id="confirmWhatsAppBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold mb-3 flex items-center justify-center gap-2">
+            <button id="confirmWhatsAppBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold mb-3 flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
                 <i class="fa-brands fa-whatsapp text-xl"></i>
                 <span>إرسال إيصال التحويل للواتساب</span>
             </button>
 
             <button onclick="closeInstructionsModal()" class="w-full py-2.5 rounded-xl bg-dark-800 text-slate-400 hover:text-white text-sm font-bold">
-                متابعة حالة الطلب
+                الانتقال لمتابعة الطلب
             </button>
         </div>
     </div>
 
     <!-- ================= أكواد الجافاسكربت ================= -->
     <script>
-        // ⚠️ ضع رقم الواتساب ورقم الآيبان الخاصين بك هنا!
-        const WHATSAPP_NUMBER = "966500000000"; 
-        const MY_IBAN = "SA00 0000 0000 0000 0000"; // ⬅️ ضع رقم الآيبان الحقيقي هنا
-        const ADMIN_SECRET_CODE = "1234"; // ⬅️ كود فتح وضع الأدمن السري (يمكنك تغييره)
+        // رابط حساب الواتساب المباشر الخاص بك
+        const WHATSAPP_URL = "https://wa.me/qr/BTTOXIQQO4B7P1?s=p";
+        // كود الأدمن السري الخاص بك
+        const ADMIN_SECRET_CODE = "L7N";
 
         let isMenuOpen = false;
-        let isAdmin = false; // يتحكم في ظهور أزرار الأدمن
+        let isAdminAuthenticated = false;
         let savedOrders = JSON.parse(localStorage.getItem('student_projects_orders') || '[]');
 
-        // تشغيل التحقق من الأدمن عند تحميل الصفحة (إذا مسجل مسبقاً)
+        // التحقق عند تحميل الصفحة
         window.onload = () => {
-            if (sessionStorage.getItem('is_admin_mode') === 'true') {
-                activateAdminMode(false);
+            if (sessionStorage.getItem('is_admin_logged_in') === 'true') {
+                isAdminAuthenticated = true;
             }
         };
 
-        // التحكم في زر الثلاثة خطوط والقائمة
+        // التحكم في زر الثلاثة خطوط الثابت
         function toggleMenu() {
             const btn = document.getElementById('menuToggleBtn');
             const overlay = document.getElementById('navOverlay');
@@ -463,6 +542,12 @@
                 toggleMenu();
             }
 
+            // حماية صفحة الأدمن السرية
+            if (pageId === 'admin' && !isAdminAuthenticated) {
+                openAdminModal();
+                return;
+            }
+
             document.querySelectorAll('.page-view').forEach(page => {
                 page.classList.remove('active-page');
             });
@@ -474,69 +559,87 @@
             }
 
             if (pageId === 'track') {
-                renderOrdersList();
+                renderClientOrders();
+            } else if (pageId === 'admin') {
+                renderAdminDashboard();
             }
         }
 
-        // تفعيل وضع الأدمن السري
-        function promptAdminAccess() {
-            if (isAdmin) {
-                alert('أنت بالفعل في وضع الأدمن (Admin Mode).');
+        // نافذة الكود السري للأدمن (عند الضغط على الدائرة الزرقاء)
+        function openAdminModal() {
+            if (isAdminAuthenticated) {
+                navigateTo('admin');
                 return;
             }
+            document.getElementById('secretCodeInput').value = '';
+            document.getElementById('codeErrorMsg').classList.add('hidden');
+            const modal = document.getElementById('adminAuthModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('secretCodeInput').focus(), 100);
+        }
 
-            const inputCode = prompt("أدخل كود الدخول الخاص بلوحة التحكم:");
-            if (inputCode === ADMIN_SECRET_CODE) {
-                activateAdminMode(true);
-            } else if (inputCode !== null) {
-                alert("الكود غير صحيح!");
+        function closeAdminModal() {
+            const modal = document.getElementById('adminAuthModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyAdminCode(e) {
+            e.preventDefault();
+            const enteredCode = document.getElementById('secretCodeInput').value.trim();
+
+            if (enteredCode === ADMIN_SECRET_CODE) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('is_admin_logged_in', 'true');
+                closeAdminModal();
+                navigateTo('admin');
+            } else {
+                document.getElementById('codeErrorMsg').classList.remove('hidden');
             }
         }
 
-        function activateAdminMode(notify) {
-            isAdmin = true;
-            sessionStorage.setItem('is_admin_mode', 'true');
-
-            // تغيير مظهر الدائرة الزرقاء
-            const dot = document.getElementById('adminStatusDot');
-            const text = document.getElementById('adminStatusText');
-            dot.classList.remove('bg-brand-cyan');
-            dot.classList.add('bg-emerald-400');
-            text.innerText = "وضع الأدمن (Admin Mode) مفعل";
-            text.classList.add('text-emerald-400');
-
-            if (notify) {
-                alert("تم تفعيل وضع الأدمن بنجاح! الآن يمكنك تأكيد وإدارة الطلبات.");
-            }
-            renderOrdersList();
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('is_admin_logged_in');
+            navigateTo('home');
         }
 
-        // تحديث النصوص بناءً على الخدمة المختارة
+        // نسخ الآيبان
+        function copyText(text, btnElement) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btnElement.innerText;
+                btnElement.innerText = 'تم النسخ!';
+                btnElement.classList.add('bg-emerald-600');
+                setTimeout(() => {
+                    btnElement.innerText = originalText;
+                    btnElement.classList.remove('bg-emerald-600');
+                }, 2000);
+            });
+        }
+
+        // تحديث نص زر الطلب بناءً على الخدمة
         function updateFields(type) {
             const btnText = document.getElementById('submitBtnText');
             if (type === 'other') {
-                btnText.innerText = 'إرسال تفاصيل المشروع';
-                document.getElementById('paymentBox').classList.add('hidden');
+                btnText.innerText = 'إرسال تفاصيل المشروع والتواصل';
             } else {
                 btnText.innerText = 'تأكيد الطلب ودفع 10 ر.س';
-                document.getElementById('paymentBox').classList.remove('hidden');
             }
         }
 
-        // فتح الواتساب مباشرة
-        function openDirectWhatsApp(message) {
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
+        // فتح رابط الواتساب المباشر الخاص بك
+        function openDirectWhatsApp() {
+            window.open(WHATSAPP_URL, '_blank');
         }
 
-        // معالجة تقديم الطلب
+        // تقديم طلب جديد
         function handleOrderSubmission(e) {
             e.preventDefault();
 
             const orderId = 'PRJ-' + Math.floor(10000 + Math.random() * 90000);
             const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
             const clientName = document.getElementById('clientName').value;
-            const clientPhone = document.getElementById('clientPhone').value;
             const details = document.getElementById('projectDetails').value;
 
             let price = 0;
@@ -550,18 +653,17 @@
                 typeLabel = 'إكسل (Excel)';
             } else {
                 price = 0;
-                typeLabel = 'أخرى (يحدد السعر)';
+                typeLabel = 'أخرى (يحدد السعر عبر واتساب)';
             }
 
             const newOrder = {
                 id: orderId,
                 name: clientName,
-                phone: clientPhone,
                 type: typeLabel,
                 price: price,
                 details: details,
                 date: new Date().toLocaleDateString('ar-SA'),
-                status: price > 0 ? 'بانتظار تأكيد الدفع' : 'جاري مراجعة الطلب'
+                status: price > 0 ? 'بانتظار تأكيد الدفع' : 'بانتظار الاتفاق عبر واتساب'
             };
 
             savedOrders.unshift(newOrder);
@@ -569,18 +671,25 @@
 
             // تجهيز النافذة المنبثقة
             document.getElementById('modalOrderId').innerText = orderId;
-            document.getElementById('displayIban').innerText = MY_IBAN;
-            document.getElementById('displayAmount').innerText = price > 0 ? price + ' ر.س' : 'يحدد لاحقاً';
+            
+            const bankBox = document.getElementById('bankDetailsBox');
+            const noteText = document.getElementById('paymentNoteText');
+            const waBtnText = document.querySelector('#confirmWhatsAppBtn span');
 
-            const waMsg = `السلام عليكم، تم تقديم طلب جديد من الموقع ✅\n` +
-                          `رقم الطلب: ${orderId}\n` +
-                          `الاسم: ${clientName}\n` +
-                          `الخدمة: ${typeLabel}\n` +
-                          `التفاصيل: ${details}`;
+            if (price > 0) {
+                bankBox.classList.remove('hidden');
+                document.getElementById('displayAmount').innerText = price + ' ر.س';
+                noteText.innerText = 'يرجى تحويل المبلغ إلى الحساب أعلاه، ثم الضغط على الزر بالأسفل لإرسال الإيصال عبر الواتساب وتأكيد طلبك.';
+                waBtnText.innerText = 'إرسال إيصال التحويل للواتساب';
+            } else {
+                bankBox.classList.add('hidden');
+                noteText.innerText = 'تواصل معنا الآن عبر الواتساب لتحديد سعر المشروع والبدء في تنفيذه.';
+                waBtnText.innerText = 'تواصل عبر واتساب لتحديد السعر';
+            }
 
-            document.getElementById('confirmWhatsAppBtn').onclick = () => openDirectWhatsApp(waMsg);
-
+            document.getElementById('confirmWhatsAppBtn').onclick = () => openDirectWhatsApp();
             document.getElementById('projectForm').reset();
+            updateFields('python');
             
             const modal = document.getElementById('paymentInstructionsModal');
             modal.classList.remove('hidden');
@@ -594,7 +703,7 @@
             navigateTo('track');
         }
 
-        // تأكيد الدفع (أنت من تضغط عليه)
+        // وظائف الأدمن: تأكيد الدفع
         function confirmPayment(orderId) {
             savedOrders = savedOrders.map(order => {
                 if (order.id === orderId) {
@@ -603,10 +712,10 @@
                 return order;
             });
             localStorage.setItem('student_projects_orders', JSON.stringify(savedOrders));
-            renderOrdersList();
+            renderAdminDashboard();
         }
 
-        // تسليم الطلب وإغلاقه
+        // وظائف الأدمن: تسليم وإغلاق الطلب
         function completeOrder(orderId) {
             savedOrders = savedOrders.map(order => {
                 if (order.id === orderId) {
@@ -615,17 +724,24 @@
                 return order;
             });
             localStorage.setItem('student_projects_orders', JSON.stringify(savedOrders));
-            renderOrdersList();
+            renderAdminDashboard();
         }
 
-        // عرض سجل الطلبات
-        function renderOrdersList() {
-            const container = document.getElementById('ordersListContainer');
+        // وظائف الأدمن: حذف طلب
+        function deleteOrder(orderId) {
+            savedOrders = savedOrders.filter(order => order.id !== orderId);
+            localStorage.setItem('student_projects_orders', JSON.stringify(savedOrders));
+            renderAdminDashboard();
+        }
+
+        // عرض الطلبات للعملاء (رتبة عميل - بدون أي أزرار تحكم)
+        function renderClientOrders() {
+            const container = document.getElementById('clientOrdersListContainer');
             if (savedOrders.length === 0) {
                 container.innerHTML = `
                     <div class="bg-dark-900 border border-slate-800 rounded-3xl p-10 text-center">
                         <i class="fa-solid fa-folder-open text-4xl text-slate-600 mb-3"></i>
-                        <p class="text-slate-400 mb-4">لا توجد طلبات مسجلة حتى الآن.</p>
+                        <p class="text-slate-400 mb-4">لا توجد طلبات مسجلة حالياً.</p>
                         <button onclick="navigateTo('order')" class="px-6 py-2.5 rounded-xl bg-brand-500 text-white font-bold text-sm">اطلب مشروعك الأول</button>
                     </div>
                 `;
@@ -634,24 +750,12 @@
 
             container.innerHTML = savedOrders.map(order => {
                 let statusBadge = '';
-                let adminActions = '';
-
-                // الحالة تظهر للجميع
-                if (order.status === 'بانتظار تأكيد الدفع') {
-                    statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30">بانتظار تأكيد الدفع</span>';
+                if (order.status === 'بانتظار تأكيد الدفع' || order.status === 'بانتظار الاتفاق عبر واتساب') {
+                    statusBadge = `<span class="px-3 py-1 rounded-full text-xs bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30">${order.status}</span>`;
                 } else if (order.status === 'جاري التنفيذ') {
                     statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-brand-500/15 text-brand-cyan font-bold border border-brand-500/30">جاري التنفيذ</span>';
                 } else if (order.status === 'تم التسليم') {
                     statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/30">تم التسليم ومكتمل</span>';
-                }
-
-                // الأزرار الحساسة (الأدمن فقط)
-                if (isAdmin) {
-                    if (order.status === 'بانتظار تأكيد الدفع') {
-                        adminActions = `<button onclick="confirmPayment('${order.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">تأكيد الدفع</button>`;
-                    } else if (order.status === 'جاري التنفيذ') {
-                        adminActions = `<button onclick="completeOrder('${order.id}')" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-colors">تسليم الطلب</button>`;
-                    }
                 }
 
                 return `
@@ -661,14 +765,81 @@
                                 <span class="text-brand-cyan font-black">${order.id}</span>
                                 ${statusBadge}
                             </div>
-                            <h4 class="text-white font-bold text-lg">${order.type} (${order.price} ر.س)</h4>
-                            <p class="text-xs text-slate-400 mt-1">العميل: ${order.name} | الرقم: ${order.phone} | التاريخ: ${order.date}</p>
+                            <h4 class="text-white font-bold text-lg">${order.type} ${order.price > 0 ? '(' + order.price + ' ر.س)' : ''}</h4>
+                            <p class="text-xs text-slate-400 mt-1">العميل: ${order.name} | التاريخ: ${order.date}</p>
                             <p class="text-sm text-slate-300 mt-2 bg-dark-800/60 p-2.5 rounded-lg border border-slate-800">التفاصيل: ${order.details}</p>
                         </div>
-                        <div class="flex items-center gap-2 self-end md:self-center">
-                            ${adminActions}
-                            <button onclick="openDirectWhatsApp('استفسار عن الطلب رقم: ${order.id}')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-emerald-600 text-white text-xs font-bold transition-colors">
-                                <i class="fa-brands fa-whatsapp ml-1"></i> تواصل
+                        <div class="self-end md:self-center">
+                            <button onclick="openDirectWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 text-xs font-bold transition-colors flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>تواصل عبر واتساب</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // عرض لوحة تحكم الأدمن السرية (رتبة أدمن - بكامل الصلاحيات)
+        function renderAdminDashboard() {
+            // تحديث الإحصائيات
+            document.getElementById('statTotal').innerText = savedOrders.length;
+            document.getElementById('statPending').innerText = savedOrders.filter(o => o.status.includes('بانتظار')).length;
+            document.getElementById('statCompleted').innerText = savedOrders.filter(o => o.status === 'تم التسليم').length;
+
+            const container = document.getElementById('adminOrdersListContainer');
+            if (savedOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-dark-900 border border-slate-800 rounded-3xl p-10 text-center">
+                        <i class="fa-solid fa-inbox text-4xl text-slate-600 mb-3"></i>
+                        <p class="text-slate-400">لا توجد أي طلبات واردة حالياً.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = savedOrders.map(order => {
+                let statusBadge = '';
+                let actionButtons = '';
+
+                if (order.status.includes('بانتظار')) {
+                    statusBadge = `<span class="px-3 py-1 rounded-full text-xs bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30">${order.status}</span>`;
+                    actionButtons = `
+                        <button onclick="confirmPayment('${order.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-check"></i>
+                            <span>تأكيد الدفع والبدء</span>
+                        </button>
+                    `;
+                } else if (order.status === 'جاري التنفيذ') {
+                    statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-brand-500/15 text-brand-cyan font-bold border border-brand-500/30">جاري التنفيذ</span>';
+                    actionButtons = `
+                        <button onclick="completeOrder('${order.id}')" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-box-check"></i>
+                            <span>تسليم وإغلاق الطلب</span>
+                        </button>
+                    `;
+                } else if (order.status === 'تم التسليم') {
+                    statusBadge = '<span class="px-3 py-1 rounded-full text-xs bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/30">تم التسليم ومكتمل</span>';
+                }
+
+                return `
+                    <div class="bg-dark-900 border border-slate-700/80 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-brand-cyan font-black">${order.id}</span>
+                                ${statusBadge}
+                            </div>
+                            <h4 class="text-white font-bold text-lg">${order.type} ${order.price > 0 ? '(' + order.price + ' ر.س)' : ''}</h4>
+                            <p class="text-xs text-slate-400 mt-1">اسم العميل: <strong class="text-white">${order.name}</strong> | التاريخ: ${order.date}</p>
+                            <p class="text-sm text-slate-300 mt-2 bg-dark-800 p-3 rounded-xl border border-slate-700/60">التفاصيل: ${order.details}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 self-end lg:self-center">
+                            ${actionButtons}
+                            <button onclick="openDirectWhatsApp()" class="px-3.5 py-2 rounded-xl bg-dark-800 hover:bg-emerald-600 text-slate-200 hover:text-white text-xs font-bold transition-colors">
+                                <i class="fa-brands fa-whatsapp ml-1"></i> واتساب
+                            </button>
+                            <button onclick="deleteOrder('${order.id}')" title="حذف الطلب" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-600 text-rose-400 hover:text-white text-xs font-bold transition-colors">
+                                <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
                     </div>
